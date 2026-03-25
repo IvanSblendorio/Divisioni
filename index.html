@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Verifica divisibilità</title>
+</head>
+<body>
+
+    <h2>Controllo divisibilità tra due numeri</h2>
+
+    <label>Primo numero:</label>
+    <input type="number" id="num1"><br><br>
+
+    <label>Secondo numero:</label>
+    <input type="number" id="num2"><br><br>
+
+    <button onclick="controllaDivisibilita()">Verifica</button>
+
+    <p id="risultato"></p>
+
+    <script>
+        function controllaDivisibilita() {
+            let a = parseInt(document.getElementById("num1").value);
+            let b = parseInt(document.getElementById("num2").value);
+            let risultato = document.getElementById("risultato");
+
+            if (a > 0 && b > 0) {
+                if (a % b === 0) {
+                    risultato.textContent = a + " è divisibile per " + b;
+                } else if (b % a === 0) {
+                    risultato.textContent = b + " è divisibile per " + a;
+                } else {
+                    risultato.textContent = "I numeri non sono divisibili tra loro";
+                }
+            } else {
+                risultato.textContent = "Inserisci due numeri interi positivi";
+            }
+        }
+    </script>
+
+</body>
+</html>
